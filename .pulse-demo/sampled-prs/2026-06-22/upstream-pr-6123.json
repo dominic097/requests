@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjUwNTk5Nzc5",
+    "is_bot": false,
+    "login": "deosrc",
+    "name": ""
+  },
+  "baseRefName": "main",
+  "body": "Ran into an error where we were having an exception raised from the requests library: `'bool' object has no attribute 'strip'`\r\n\r\nSeems the server was returning an empty charset value in the Content-Type response header of `application/json;charset`. This was causing the line below to default the value to a boolean `True`:\r\n\r\nhttps://github.com/psf/requests/blob/2a6f290bc09324406708a4d404a88a45d848ddf9/requests/utils.py#L524-L529\r\n\r\nThis meant that attempting format the charset on the line below, the value was a boolean rather than a string:\r\n\r\nhttps://github.com/psf/requests/blob/2a6f290bc09324406708a4d404a88a45d848ddf9/requests/utils.py#L545-L548\r\n\r\nThis change adds a type check so that the charset is ignored if a value is not provided. The unit test has been modified for coverage, along with expanding the other test scenarios slightly.",
+  "createdAt": "2022-05-06T16:22:35Z",
+  "files": [
+    {
+      "additions": 2,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "requests/utils.py"
+    },
+    {
+      "additions": 6,
+      "changeType": "MODIFIED",
+      "deletions": 6,
+      "path": "tests/test_utils.py"
+    }
+  ],
+  "headRefName": "bugfix/invalid-charset",
+  "labels": [],
+  "number": 6123,
+  "title": "Fix error caused by invalid charset in response headers",
+  "updatedAt": "2022-05-09T09:14:37Z",
+  "url": "https://github.com/psf/requests/pull/6123"
+}
