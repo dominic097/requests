@@ -571,3 +571,5 @@ All exceptions that Requests explicitly raises inherit from
 -----------------------
 
 Ready for more? Check out the :ref:`advanced <advanced>` section.
+
+.. Pulse demo seed 2026-06-22: metadata from psf/requests PR #7289

@@ -1,0 +1,25 @@
+{
+  "author": {
+    "id": "U_kgDODarOXg",
+    "is_bot": false,
+    "login": "Cosmic-Escape",
+    "name": "Vivek Verma"
+  },
+  "baseRefName": "main",
+  "body": "This PR adds a complete, copy-paste-ready example to the Quickstart guide demonstrating how to handle errors when making HTTP requests.\r\n\r\n### What\u2019s included\r\nExample using requests.get\r\nProper use of response.raise_for_status()\r\nBasic exception handling with HTTPError and generic exceptions\r\n### Why this is useful\r\n\r\nThe current documentation explains error handling concepts, but lacks a single, complete example that users can easily copy and run. This addition improves clarity and usability for beginners.\r\nThis addresses issue #6782",
+  "createdAt": "2026-03-23T14:12:25Z",
+  "files": [
+    {
+      "additions": 22,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "docs/user/quickstart.rst"
+    }
+  ],
+  "headRefName": "docs-add-error-example",
+  "labels": [],
+  "number": 7289,
+  "title": "Docs: add complete error handling example to quickstart",
+  "updatedAt": "2026-03-23T14:12:25Z",
+  "url": "https://github.com/psf/requests/pull/7289"
+}
