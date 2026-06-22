@@ -1,0 +1,25 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjMxODMwNTkw",
+    "is_bot": false,
+    "login": "killerdevildog",
+    "name": "Quaylyn Rimer"
+  },
+  "baseRefName": "main",
+  "body": "fix(utils): correct Content-Length for io.StringIO bodies (#6917)\r\n\r\n- Add special handling for io.StringIO in super_len() function\r\n- Calculate byte length by encoding StringIO content as UTF-8\r\n- Preserve stream position to avoid surprising users\r\n- Fixes incorrect Content-Length header when StringIO contains multi-byte UTF-8 characters\r\n- Test multi-byte UTF-8 characters (\ud83d\udca9, \ud83d\ude80, \ud83c\udf89)\r\n- Test position preservation after super_len call\r\n- Test partial read scenarios\r\n- Test PreparedRequest Content-Length header\r\n- Test consistency with str and bytes behavior\r\n- All tests verify correct byte-length calculation\"",
+  "createdAt": "2025-07-30T00:26:23Z",
+  "files": [
+    {
+      "additions": 24,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "src/requests/utils.py"
+    }
+  ],
+  "headRefName": "fix-stringio-content-length",
+  "labels": [],
+  "number": 7000,
+  "title": "Fix stringio content length",
+  "updatedAt": "2026-02-17T02:56:23Z",
+  "url": "https://github.com/psf/requests/pull/7000"
+}
