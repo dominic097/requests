@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI4NTA2Mw==",
+    "is_bot": false,
+    "login": "Overv",
+    "name": "Alexander Overvoorde"
+  },
+  "baseRefName": "main",
+  "body": "This PR fixes #5021 by replacing a password in the URL with asterisks.\r\n\r\nExample:\r\n\r\n```python\r\nimport requests\r\n\r\nr = requests.get(\"http://foo:secret@httpbin.org/status/401\")\r\nr.raise_for_status()\r\n```\r\n\r\nOutput:\r\n\r\n```\r\nTraceback (most recent call last):\r\n  File \"5021.py\", line 4, in <module>\r\n    r.raise_for_status()\r\n  File \"***/python-requests/requests/requests/models.py\", line 968, in raise_for_status\r\n    raise HTTPError(http_error_msg, response=self)\r\nrequests.exceptions.HTTPError: 401 Client Error: UNAUTHORIZED for url: http://foo:***@httpbin.org/status/401\r\n```",
+  "createdAt": "2019-10-02T18:49:19Z",
+  "files": [
+    {
+      "additions": 11,
+      "changeType": "MODIFIED",
+      "deletions": 3,
+      "path": "requests/models.py"
+    },
+    {
+      "additions": 20,
+      "changeType": "MODIFIED",
+      "deletions": 2,
+      "path": "tests/test_requests.py"
+    }
+  ],
+  "headRefName": "fix-5021",
+  "labels": [],
+  "number": 5221,
+  "title": "Change raise_for_status message to hide password in URL",
+  "updatedAt": "2025-03-20T11:31:32Z",
+  "url": "https://github.com/psf/requests/pull/5221"
+}
