@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjc5NTg0MQ==",
+    "is_bot": false,
+    "login": "brmzkw",
+    "name": "Julien Castets"
+  },
+  "baseRefName": "main",
+  "body": "This fixes https://github.com/psf/requests/issues/5921 where the value of REQUESTS_CA_BUNDLE is read even when certificate verification is disabled through the session.",
+  "createdAt": "2021-09-01T12:20:19Z",
+  "files": [
+    {
+      "additions": 1,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "requests/sessions.py"
+    },
+    {
+      "additions": 12,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "tests/test_requests.py"
+    }
+  ],
+  "headRefName": "main",
+  "labels": [],
+  "number": 5922,
+  "title": "Always use value of session.verify when set, fixes #5921",
+  "updatedAt": "2021-09-01T12:47:59Z",
+  "url": "https://github.com/psf/requests/pull/5922"
+}
