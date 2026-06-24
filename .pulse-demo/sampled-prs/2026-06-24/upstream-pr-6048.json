@@ -1,0 +1,37 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEzMjI4MDA=",
+    "is_bot": false,
+    "login": "mftb",
+    "name": "Matheus Boy"
+  },
+  "baseRefName": "main",
+  "body": "Closes #6008\r\nFixing the unicode surrogates issue",
+  "createdAt": "2022-01-25T13:55:14Z",
+  "files": [
+    {
+      "additions": 8,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "requests/adapters.py"
+    },
+    {
+      "additions": 2,
+      "changeType": "MODIFIED",
+      "deletions": 2,
+      "path": "requests/models.py"
+    },
+    {
+      "additions": 18,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "tests/test_requests.py"
+    }
+  ],
+  "headRefName": "fix/issue-6008",
+  "labels": [],
+  "number": 6048,
+  "title": "Fixing unicode surrogates in POST data lead to exception",
+  "updatedAt": "2022-03-09T18:26:01Z",
+  "url": "https://github.com/psf/requests/pull/6048"
+}
