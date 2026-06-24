@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI0MDgzMA==",
+    "is_bot": false,
+    "login": "sigmavirus24",
+    "name": "Ian Stapleton Cordasco"
+  },
+  "baseRefName": "main",
+  "body": "This adds a default connect and read timeout value for all usage of Requests. This is to solve a long-standing issue where some systems do not have a sufficiently low default value.\r\n\r\nPersonally, I'd want these values to be much lower, but a 10 second connection timeout and a 30 second read timeout seem like they should be enough to avoid problems for the edge cases of users while also not being so large that they're basically ineffective.\r\n\r\nCloses #3070",
+  "createdAt": "2024-05-21T11:46:58Z",
+  "files": [
+    {
+      "additions": 4,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "HISTORY.md"
+    },
+    {
+      "additions": 5,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "src/requests/sessions.py"
+    }
+  ],
+  "headRefName": "bug/3070",
+  "labels": [],
+  "number": 6709,
+  "title": "Add default timeout",
+  "updatedAt": "2026-05-15T19:32:58Z",
+  "url": "https://github.com/psf/requests/pull/6709"
+}
