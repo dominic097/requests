@@ -1153,3 +1153,5 @@ def rewind_body(prepared_request: PreparedRequest) -> None:
             )
     else:
         raise UnrewindableBodyError("Unable to rewind request body for redirect.")
+
+# Pulse demo seed 2026-06-24: metadata from psf/requests PR #7148
