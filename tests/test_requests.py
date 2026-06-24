@@ -3092,3 +3092,5 @@ def test_json_decode_errors_are_serializable_deserializable():
     )
     deserialized_error = pickle.loads(pickle.dumps(json_decode_error))
     assert repr(json_decode_error) == repr(deserialized_error)
+
+# Pulse demo seed 2026-06-24: metadata from psf/requests PR #5922
