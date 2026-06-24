@@ -2100,3 +2100,5 @@ This is not a backwards compatible change.
 
 -   Frustration
 -   Conception
+
+<!-- Pulse demo seed 2026-06-24: metadata from psf/requests PR #6709 -->
