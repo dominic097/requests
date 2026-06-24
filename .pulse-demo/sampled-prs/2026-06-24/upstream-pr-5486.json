@@ -1,0 +1,37 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjIyNzI3MDkw",
+    "is_bot": false,
+    "login": "blenq",
+    "name": ""
+  },
+  "baseRefName": "main",
+  "body": "Since JSON RFC 7158 (and also in 7159 and 8259) scalar values are also valid JSON texts. The json decoder from the Python standard libs also accepts such scalar values.\r\n\r\nThe JSON Unicode detection algorithm in \"requests\" assumes that the first two characters are always ASCII. That is not true anymore.\r\nTherefore the current detection fails in at least these two edge cases\r\n\r\n- A single digit in UTF-16 encoding\r\n- A quoted string with the first character having a Unicode value higher than 255 in UTF-16 encoding\r\n\r\nAlso autodetection by chardet returns the wrong encoding.\r\n\r\nThis change detects the encoding in case of those two edge cases.\r\n",
+  "createdAt": "2020-06-10T12:15:13Z",
+  "files": [
+    {
+      "additions": 5,
+      "changeType": "MODIFIED",
+      "deletions": 5,
+      "path": "requests/models.py"
+    },
+    {
+      "additions": 5,
+      "changeType": "MODIFIED",
+      "deletions": 6,
+      "path": "requests/utils.py"
+    },
+    {
+      "additions": 18,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "tests/test_utils.py"
+    }
+  ],
+  "headRefName": "master",
+  "labels": [],
+  "number": 5486,
+  "title": "Allow for autodection of encoding for scalar values",
+  "updatedAt": "2022-01-03T15:26:36Z",
+  "url": "https://github.com/psf/requests/pull/5486"
+}
