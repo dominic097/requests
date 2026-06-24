@@ -1,0 +1,25 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjYzMzc2NQ==",
+    "is_bot": false,
+    "login": "Akasurde",
+    "name": "Abhijeet Kasurde"
+  },
+  "baseRefName": "main",
+  "body": "When session.verify=False, session.trust_env=True and\r\nREQUESTS_CA_BUNDLE or CURL_CA_BUNDLE is defined as environment\r\nvariables then, notify user that requests will use environment variables\r\nrather than silently failing.\r\n\r\npartially fixes: #3829\r\n\r\nSigned-off-by: Abhijeet Kasurde <akasurde@redhat.com>",
+  "createdAt": "2021-05-14T07:43:32Z",
+  "files": [
+    {
+      "additions": 5,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "requests/sessions.py"
+    }
+  ],
+  "headRefName": "warning",
+  "labels": [],
+  "number": 5816,
+  "title": "Warn user if environment variables are used",
+  "updatedAt": "2022-06-02T08:14:12Z",
+  "url": "https://github.com/psf/requests/pull/5816"
+}
