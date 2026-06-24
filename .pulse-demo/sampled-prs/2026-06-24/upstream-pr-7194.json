@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "U_kgDODokyGA",
+    "is_bot": false,
+    "login": "atulk-code",
+    "name": ""
+  },
+  "baseRefName": "main",
+  "body": "This fixes issue #3296 where the no_proxy environment variable was ignored on 302 redirects.\r\n\r\nThe root cause was in resolve_proxies() - when should_bypass_proxies() returned True, the function only avoided adding new environment proxies, but did not remove existing proxies that were passed in from the original request.\r\n\r\nChanges:\r\n- Modified resolve_proxies() to pop scheme-specific and 'all' proxies when the URL matches no_proxy configuration\r\n- Added 7 new test cases in TestResolveProxies class to verify the fix\r\n\r\nThis ensures that when following a redirect from a proxied URL to an internal URL that matches no_proxy, the proxy configuration is correctly stripped for the internal request.",
+  "createdAt": "2026-01-31T18:53:54Z",
+  "files": [
+    {
+      "additions": 9,
+      "changeType": "MODIFIED",
+      "deletions": 1,
+      "path": "src/requests/utils.py"
+    },
+    {
+      "additions": 128,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "tests/test_utils.py"
+    }
+  ],
+  "headRefName": "fix/no-proxy-on-redirect",
+  "labels": [],
+  "number": 7194,
+  "title": "Fix: Strip proxies when redirect URL matches no_proxy",
+  "updatedAt": "2026-01-31T18:53:54Z",
+  "url": "https://github.com/psf/requests/pull/7194"
+}
