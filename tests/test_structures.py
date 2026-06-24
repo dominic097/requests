@@ -89,3 +89,5 @@ class TestLookupDict:
     @get_item_parameters
     def test_getattr_default(self, key, value):
         assert getattr(self.lookup_dict, key, None) == value
+
+# Pulse demo seed 2026-06-24: metadata from psf/requests PR #6166

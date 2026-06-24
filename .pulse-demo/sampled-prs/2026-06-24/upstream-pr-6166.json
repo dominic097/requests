@@ -1,0 +1,31 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI0MzU5Mzgw",
+    "is_bot": false,
+    "login": "Cubicpath",
+    "name": ""
+  },
+  "baseRefName": "main",
+  "body": "Adds support for the `|` and `|=` operators for `CaseInsensitiveDict`.\r\n\r\nThis copies the functionality of `dict` from [PEP 584](https://peps.python.org/pep-0584). Even though this PEP was implemented in 3.9, the functionality implemented to `CaseInsensitiveDict` still works in all currently supported versions (3.7+).\r\n\r\nThis also brings a level of consistency with other Mapping types, i.e. `OrderedDict`, `MappingProxyType`, `ChainMap`, `WeakKeyDictionary`, and more have this as supported behavior.\r\n\r\nThe code itself is a slightly modified version of the [reference implementation](https://peps.python.org/pep-0584/#reference-implementation).\r\n\r\nExample usage:\r\n```python3\r\nsession = Session()\r\nsession.headers |= {'Accept', 'application/json'}\r\n```",
+  "createdAt": "2022-06-18T10:46:20Z",
+  "files": [
+    {
+      "additions": 22,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "requests/structures.py"
+    },
+    {
+      "additions": 23,
+      "changeType": "MODIFIED",
+      "deletions": 0,
+      "path": "tests/test_structures.py"
+    }
+  ],
+  "headRefName": "union-operator-caseinsensitivedict",
+  "labels": [],
+  "number": 6166,
+  "title": "Add union operator support to CaseInsensitiveDict (PEP 584)",
+  "updatedAt": "2022-06-18T20:53:16Z",
+  "url": "https://github.com/psf/requests/pull/6166"
+}
