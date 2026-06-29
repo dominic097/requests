@@ -131,6 +131,37 @@ class SessionRedirectMixin:
 
     def send(self, request: PreparedRequest, **kwargs: Any) -> Response: ...
 
+    def _hsts_hosts(self) -> set[str]:
+        try:
+            return self.__hsts_hosts
+        except AttributeError:
+            self.__hsts_hosts = set()
+            return self.__hsts_hosts
+
+    def _update_hsts_hosts(self, resp: Response) -> None:
+        parsed = urlparse(resp.url)
+        hostname = parsed.hostname
+        if (
+            parsed.scheme == "https"
+            and hostname
+            and resp.headers.get("strict-transport-security")
+        ):
+            self._hsts_hosts().add(hostname.lower())
+
+    def _upgrade_hsts_redirect(self, resp: Response, url: str) -> str:
+        parsed_response = urlparse(resp.url)
+        parsed_redirect = urlparse(url)
+        if (
+            parsed_response.scheme == "https"
+            and parsed_response.hostname
+            and parsed_redirect.scheme == "http"
+            and parsed_redirect.hostname
+            and parsed_response.hostname.lower() == parsed_redirect.hostname.lower()
+            and parsed_redirect.hostname.lower() in self._hsts_hosts()
+        ):
+            return parsed_redirect._replace(scheme="https").geturl()
+        return url
+
     def get_redirect_target(self, resp: Response) -> str | None:
         """Receives a Response. Returns a redirect URI or ``None``"""
         # Due to the nature of how requests processes redirects this method will
@@ -199,6 +230,7 @@ class SessionRedirectMixin:
 
         hist: list[Response] = []  # keep track of history
 
+        self._update_hsts_hosts(resp)
         url = self.get_redirect_target(resp)
         previous_fragment = urlparse(req.url).fragment
         while url:
@@ -225,6 +257,8 @@ class SessionRedirectMixin:
             if url.startswith("//"):
                 parsed_rurl = urlparse(resp.url)
                 url = ":".join([to_native_string(parsed_rurl.scheme), url])
+
+            url = self._upgrade_hsts_redirect(resp, url)
 
             # Normalize url case and attach previous fragment if needed (RFC 7231 7.1.2)
             parsed = urlparse(url)
@@ -302,6 +336,7 @@ class SessionRedirectMixin:
 
                 extract_cookies_to_jar(self.cookies, prepared_request, resp.raw)
 
+                self._update_hsts_hosts(resp)
                 # extract redirect url, if any, for the next loop
                 url = self.get_redirect_target(resp)
                 yield resp
@@ -437,6 +472,7 @@ class Session(SessionRedirectMixin):
         "stream",
         "trust_env",
         "max_redirects",
+        "_SessionRedirectMixin__hsts_hosts",
     ]
 
     def __init__(self) -> None:
