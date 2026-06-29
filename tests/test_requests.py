@@ -2327,6 +2327,49 @@ class TestRequests:
         assert not r.history[1].is_redirect
         assert r.url == urls_test[2]
 
+    def test_hsts_redirect_downgrade_is_upgraded(self):
+        session = requests.Session()
+
+        first_request = requests.Request("GET", "https://example.com/login").prepare()
+        first_response = requests.Response()
+        first_response.status_code = 302
+        first_response.url = first_request.url
+        first_response.headers = CaseInsensitiveDict(
+            {
+                "Location": "http://example.com/login/",
+                "Strict-Transport-Security": "max-age=31536000",
+            }
+        )
+        first_response.raw = StringIO.StringIO("")
+        setattr(first_response.raw, "release_conn", lambda *args: args)
+        first_response.request = first_request
+
+        next_request = next(
+            session.resolve_redirects(first_response, first_request, yield_requests=True)
+        )
+
+        assert next_request.url == "https://example.com/login/"
+
+    def test_hsts_redirect_downgrade_not_upgraded_without_header(self):
+        session = requests.Session()
+
+        first_request = requests.Request("GET", "https://example.com/login").prepare()
+        first_response = requests.Response()
+        first_response.status_code = 302
+        first_response.url = first_request.url
+        first_response.headers = CaseInsensitiveDict(
+            {"Location": "http://example.com/login/"}
+        )
+        first_response.raw = StringIO.StringIO("")
+        setattr(first_response.raw, "release_conn", lambda *args: args)
+        first_response.request = first_request
+
+        next_request = next(
+            session.resolve_redirects(first_response, first_request, yield_requests=True)
+        )
+
+        assert next_request.url == "http://example.com/login/"
+
 
 class TestCaseInsensitiveDict:
     @pytest.mark.parametrize(
