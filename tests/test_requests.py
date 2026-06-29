@@ -1930,6 +1930,22 @@ class TestRequests:
         assert r.history[0].request.headers["Authorization"]
         assert "Authorization" not in r.request.headers
 
+    def test_hsts_redirect_upgrades_http_location(self):
+        session = requests.Session()
+        prep = requests.Request("GET", "https://example.com/login").prepare()
+        resp = requests.Response()
+        resp.status_code = 302
+        resp.headers["Location"] = "http://example.com/login/"
+        resp.headers["Strict-Transport-Security"] = "max-age=31536000"
+        resp.raw = io.BytesIO(b"")
+        setattr(resp.raw, "release_conn", lambda *args: args)
+        resp.request = prep
+        resp.url = prep.url
+
+        redirect = next(session.resolve_redirects(resp, prep, yield_requests=True))
+
+        assert redirect.url == "https://example.com/login/"
+
     def test_auth_is_retained_for_redirect_on_host(self, httpbin):
         r = requests.get(httpbin("redirect/1"), auth=("user", "pass"))
         h1 = r.history[0].request.headers["Authorization"]
